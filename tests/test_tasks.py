@@ -44,6 +44,24 @@ class TestTasks(unittest.TestCase):
         self.assertEqual(len(pendientes(tareas)), 2)
         self.assertEqual(pendientes(tareas, "Inexistente"), [])
 
+    def test_filtrar_categoria_con_espacios_alrededor(self):
+        tareas = []
+        agregar_tarea(tareas, "Leer documentación", "Estudio")
+        agregar_tarea(tareas, "Preparar laboratorio", "Trabajo")
+
+        self.assertEqual(
+            pendientes(tareas, " estudio "),
+            pendientes(tareas, "estudio"),
+        )
+
+    def test_filtrar_categoria_vacia_o_solo_espacios(self):
+        tareas = []
+        agregar_tarea(tareas, "Leer documentación", "Estudio")
+        agregar_tarea(tareas, "Preparar laboratorio", "Trabajo")
+
+        self.assertEqual(pendientes(tareas, ""), [])
+        self.assertEqual(pendientes(tareas, "   "), [])
+
 
 if __name__ == "__main__":
     unittest.main()
