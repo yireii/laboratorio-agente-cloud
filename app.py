@@ -1,4 +1,4 @@
-from tasks import agregar_tarea, completar_tarea, pendientes
+from tasks import agregar_tarea, completar_tarea, eliminar_tarea, pendientes
 
 tareas = []
 agregar_tarea(tareas, "Estudiar agentes cloud", "Estudio")
@@ -10,3 +10,8 @@ for tarea in pendientes(tareas):
 print("Pendientes de la categoría 'estudio':")
 for tarea in pendientes(tareas, "estudio"):
     print(f'- {tarea["id"]}: {tarea["titulo"]}')
+print("Tareas tras eliminar la tarea 3:")
+eliminada = eliminar_tarea(tareas, 3)
+print(f'- Eliminada: {eliminada["id"]}: {eliminada["titulo"]}')
+for tarea in pendientes(tareas):
+    print(f'- {tarea["id"]}: {tarea["titulo"]} [{tarea["categoria"]}]')
