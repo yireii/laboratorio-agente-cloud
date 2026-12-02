@@ -6,7 +6,7 @@ def agregar_tarea(tareas, titulo, categoria="General"):
         raise ValueError("La categoría es obligatoria")
     categoria = categoria.strip()
     tarea = {
-        "id": len(tareas) + 1,
+        "id": max((t["id"] for t in tareas), default=0) + 1,
         "titulo": titulo,
         "categoria": categoria,
         "completada": False,

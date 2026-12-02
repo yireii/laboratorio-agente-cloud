@@ -96,6 +96,33 @@ class TestTasks(unittest.TestCase):
             ["Leer documentación", "Repasar apuntes"],
         )
 
+    def test_agregar_tarea_no_repite_ids_tras_eliminar(self):
+        tareas = []
+        agregar_tarea(tareas, "Leer documentación", "Estudio")
+        agregar_tarea(tareas, "Preparar laboratorio", "Trabajo")
+
+        eliminar_tarea(tareas, 1)
+        nueva = agregar_tarea(tareas, "Repasar apuntes", "Estudio")
+
+        self.assertEqual(nueva["id"], 3)
+        self.assertEqual([t["id"] for t in tareas], [2, 3])
+
+        eliminar_tarea(tareas, 3)
+        otra = agregar_tarea(tareas, "Ordenar apuntes", "Estudio")
+        self.assertEqual(otra["id"], 3)
+        self.assertEqual(len({t["id"] for t in tareas}), len(tareas))
+
+    def test_agregar_tarea_en_lista_vacia_usa_id_uno(self):
+        tareas = []
+        self.assertEqual(agregar_tarea(tareas, "Leer documentación")["id"], 1)
+
+        tareas_vacias_tras_eliminar = []
+        agregar_tarea(tareas_vacias_tras_eliminar, "Leer documentación")
+        eliminar_tarea(tareas_vacias_tras_eliminar, 1)
+        self.assertEqual(
+            agregar_tarea(tareas_vacias_tras_eliminar, "Repasar apuntes")["id"], 1
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
